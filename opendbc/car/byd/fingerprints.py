@@ -1,4 +1,7 @@
+from opendbc.car.structs import CarParams
 from opendbc.car.byd.values import CAR
+
+Ecu = CarParams.Ecu
 
 # CAN fingerprints captured from ATTO3s in the wild, one dict per observed message set.
 FINGERPRINTS = {
@@ -76,7 +79,16 @@ FINGERPRINTS = {
 }
 
 
-# No FW fingerprint yet: the ATTO3 is matched on its CAN message set above. The versions
-# collected so far were not reproducible across cars, so they are left out rather than
-# shipped unverified. FW_QUERY_CONFIG still queries bus 0 so versions keep being collected.
-FW_VERSIONS: dict[str, dict[tuple, list[bytes]]] = {}
+# Fingerprint on firmware, not the CAN message set. A BYD software update added 16 CAN
+# addresses and removed 35, which eliminated every message set above at once, while these two
+# versions stayed byte-identical. Read from the car with a UDS version request on bus 0.
+FW_VERSIONS: dict[str, dict[tuple, list[bytes]]] = {
+  CAR.BYD_ATTO3: {
+    (Ecu.engine, 0x7e0, None): [
+      b'H7\x00\x11V\xfd\x00\x12!',
+    ],
+    (Ecu.hvac, 0x7b3, None): [
+      b'\xf1\x8b\x00\x00\x00\xff',
+    ],
+  },
+}

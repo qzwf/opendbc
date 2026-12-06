@@ -117,11 +117,6 @@ FW_QUERY_CONFIG = FwQueryConfig(
       bus=0,
     ),
   ],
-  extra_ecus=[
-    # the two diagnostic addresses that answered a UDS version request on the ATTO3
-    (Ecu.engine, 0x7e0, None),
-    (Ecu.hvac, 0x7b3, None),
-  ],
 )
 
 # DBC file mapping
